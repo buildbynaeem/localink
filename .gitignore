@@ -6,3 +6,7 @@
 /build/
 
 .env*
+
+# Local databases and dev artifacts
+/database.sqlite
+/localink.db
