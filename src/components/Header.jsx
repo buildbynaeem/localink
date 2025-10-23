@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, Bell, Menu, MapPin, Plus, HelpCircle } from "lucide-react";
+import { Search, Bell, Menu, Plus, HelpCircle } from "lucide-react";
 import { useAuth } from '@clerk/clerk-react';
 import UserButton from './auth/UserButton';
 import PincodeSelector from './PincodeSelector';

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { MapPin, ChevronDown, Check, Globe, Clock } from 'lucide-react';
+import { dbUtils } from '../utils/database';
 
 const PincodeSelector = ({ currentPincode, onPincodeChange }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,7 +82,6 @@ const PincodeSelector = ({ currentPincode, onPincodeChange }) => {
     // Load active pincodes (pincodes that have posts)
     const loadActivePincodes = async () => {
       try {
-        const { dbUtils } = await import('../utils/database');
         const active = await dbUtils.getActivePincodes();
         setActivePincodes(active);
       } catch (error) {

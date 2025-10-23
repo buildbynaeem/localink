@@ -33,6 +33,8 @@ export default defineConfig({
   },
   logLevel: 'info',
   plugins: [
+    // Ensure React Router plugin is present and early for CLI detection
+    reactRouter(),
     nextPublicProcessEnv(),
     restartEnvFileChange(),
     reactRouterHonoServer({
@@ -61,7 +63,6 @@ export default defineConfig({
     consoleToParent(),
     loadFontsFromTailwindSource(),
     addRenderIds(),
-    reactRouter(),
     tsconfigPaths(),
     aliases(),
     layoutWrapperPlugin(),
@@ -92,6 +93,7 @@ export default defineConfig({
   // Ensure ESBuild targets support Top-level Await during production build
   build: {
     target: 'esnext',
+    sourcemap: false,
   },
   esbuild: {
     target: 'esnext',

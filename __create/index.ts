@@ -17,181 +17,218 @@ import NeonAdapter from './adapter';
 import { getHTMLForErrorPage } from './get-html-for-error-page';
 import { isAuthAction } from './is-auth-action';
 import { API_BASENAME, api } from './route-builder';
-neonConfig.webSocketConstructor = ws;
+import { serveStatic } from '@hono/node-server/serve-static';
+import { logger } from 'hono/logger';
+import { createRequestHandler } from 'react-router';
 
-const als = new AsyncLocalStorage<{ requestId: string }>();
+export default (async () => {
+  neonConfig.webSocketConstructor = ws;
 
-for (const method of ['log', 'info', 'warn', 'error', 'debug'] as const) {
-  const original = nodeConsole[method].bind(console);
+  const als = new AsyncLocalStorage<{ requestId: string }>();
 
-  console[method] = (...args: unknown[]) => {
-    const requestId = als.getStore()?.requestId;
-    if (requestId) {
-      original(`[traceId:${requestId}]`, ...args);
-    } else {
-      original(...args);
+  for (const method of ['log', 'info', 'warn', 'error', 'debug'] as const) {
+    const original = nodeConsole[method].bind(console);
+
+    console[method] = (...args: unknown[]) => {
+      const requestId = als.getStore()?.requestId;
+      if (requestId) {
+        original(`[traceId:${requestId}]`, ...args);
+      } else {
+        original(...args);
+      }
+    };
+  }
+
+  const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+  });
+  const adapter = NeonAdapter(pool);
+
+  const app = new Hono();
+
+  app.use('*', requestId());
+
+  app.use('*', (c, next) => {
+    const requestId = c.get('requestId');
+    return als.run({ requestId }, () => next());
+  });
+
+  app.use(contextStorage());
+
+  app.onError((err, c) => {
+    if (c.req.method !== 'GET') {
+      return c.json(
+        {
+          error: 'An error occurred in your app',
+          details: serializeError(err),
+        },
+        500
+      );
     }
-  };
-}
+    return c.html(getHTMLForErrorPage(err), 200);
+  });
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
-const adapter = NeonAdapter(pool);
-
-const app = new Hono();
-
-app.use('*', requestId());
-
-app.use('*', (c, next) => {
-  const requestId = c.get('requestId');
-  return als.run({ requestId }, () => next());
-});
-
-app.use(contextStorage());
-
-app.onError((err, c) => {
-  if (c.req.method !== 'GET') {
-    return c.json(
-      {
-        error: 'An error occurred in your app',
-        details: serializeError(err),
-      },
-      500
+  if (process.env.CORS_ORIGINS) {
+    app.use(
+      '/*',
+      cors({
+        origin: process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()),
+      })
     );
   }
-  return c.html(getHTMLForErrorPage(err), 200);
-});
 
-if (process.env.CORS_ORIGINS) {
-  app.use(
-    '/*',
-    cors({
-      origin: process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()),
-    })
-  );
-}
-
-if (process.env.AUTH_SECRET) {
-  app.use(
-    '*',
-    initAuthConfig((c) => ({
-      secret: c.env.AUTH_SECRET,
-      pages: {
-        signIn: '/account/signin',
-        signOut: '/account/logout',
-      },
-      skipCSRFCheck,
-      session: {
-        strategy: 'jwt',
-      },
-      callbacks: {
-        session({ session, token }) {
-          if (token.sub) {
-            session.user.id = token.sub;
-          }
-          return session;
+  if (process.env.AUTH_SECRET) {
+    app.use(
+      '*',
+      initAuthConfig((c) => ({
+        secret: c.env.AUTH_SECRET,
+        pages: {
+          signIn: '/account/signin',
+          signOut: '/account/logout',
         },
-      },
-      cookies: {
-        csrfToken: {
-          options: {
-            secure: true,
-            sameSite: 'none',
+        skipCSRFCheck,
+        session: {
+          strategy: 'jwt',
+        },
+        callbacks: {
+          session({ session, token }) {
+            if (token.sub) {
+              session.user.id = token.sub;
+            }
+            return session;
           },
         },
-        sessionToken: {
-          options: {
-            secure: true,
-            sameSite: 'none',
-          },
-        },
-        callbackUrl: {
-          options: {
-            secure: true,
-            sameSite: 'none',
-          },
-        },
-      },
-      providers: [
-        Credentials({
-          id: 'credentials-signin',
-          name: 'Credentials Sign in',
-          credentials: {
-            email: {
-              label: 'Email',
-              type: 'email',
-            },
-            password: {
-              label: 'Password',
-              type: 'password',
+        cookies: {
+          csrfToken: {
+            options: {
+              secure: true,
+              sameSite: 'none',
             },
           },
-          authorize: async (credentials) => {
-            const { email, password } = credentials;
-            if (!email || !password) {
-              return null;
-            }
-            if (typeof email !== 'string' || typeof password !== 'string') {
-              return null;
-            }
-
-            // logic to verify if user exists
-            const user = await adapter.getUserByEmail(email);
-            if (!user) {
-              return null;
-            }
-            const matchingAccount = user.accounts.find(
-              (account) => account.provider === 'credentials'
-            );
-            const accountPassword = matchingAccount?.password;
-            if (!accountPassword) {
-              return null;
-            }
-
-            const isValid = await verify(accountPassword, password);
-            if (!isValid) {
-              return null;
-            }
-
-            // return user object with the their profile data
-            return user;
+          sessionToken: {
+            options: {
+              secure: true,
+              sameSite: 'none',
+            },
           },
-        }),
-      ],
-    }))
-  );
-}
-app.all('/integrations/:path{.+}', async (c, next) => {
-  const queryParams = c.req.query();
-  const url = `${process.env.NEXT_PUBLIC_CREATE_BASE_URL ?? 'https://www.create.xyz'}/integrations/${c.req.param('path')}${Object.keys(queryParams).length > 0 ? `?${new URLSearchParams(queryParams).toString()}` : ''}`;
+          callbackUrl: {
+            options: {
+              secure: true,
+              sameSite: 'none',
+            },
+          },
+        },
+        providers: [
+          Credentials({
+            id: 'credentials-signin',
+            name: 'Credentials Sign in',
+            credentials: {
+              email: {
+                label: 'Email',
+                type: 'email',
+              },
+              password: {
+                label: 'Password',
+                type: 'password',
+              },
+            },
+            authorize: async (credentials) => {
+              const { email, password } = credentials;
+              if (!email || !password) {
+                return null;
+              }
+              if (typeof email !== 'string' || typeof password !== 'string') {
+                return null;
+              }
 
-  return proxy(url, {
-    method: c.req.method,
-    body: c.req.raw.body ?? null,
-    // @ts-ignore - this key is accepted even if types not aware and is
-    // required for streaming integrations
-    duplex: 'half',
-    redirect: 'manual',
-    headers: {
-      ...c.req.header(),
-      'X-Forwarded-For': process.env.NEXT_PUBLIC_CREATE_HOST,
-      'x-createxyz-host': process.env.NEXT_PUBLIC_CREATE_HOST,
-      Host: process.env.NEXT_PUBLIC_CREATE_HOST,
-      'x-createxyz-project-group-id': process.env.NEXT_PUBLIC_PROJECT_GROUP_ID,
-    },
-  });
-});
+              const user = await adapter.getUserByEmail(email);
+              if (!user) {
+                return null;
+              }
+              const matchingAccount = user.accounts.find(
+                (account) => account.provider === 'credentials'
+              );
+              const accountPassword = matchingAccount?.password;
+              if (!accountPassword) {
+                return null;
+              }
 
-app.use('/api/auth/*', async (c, next) => {
-  if (isAuthAction(c.req.path)) {
-    return authHandler()(c, next);
+              const isValid = await verify(accountPassword, password);
+              if (!isValid) {
+                return null;
+              }
+
+              return user;
+            },
+          }),
+        ],
+      }))
+    );
   }
-  return next();
-});
-app.route(API_BASENAME, api);
 
-export default await createHonoServer({
-  app,
-  defaultLogger: false,
-});
+  app.all('/integrations/:path{.+}', async (c, next) => {
+    const queryParams = c.req.query();
+    const url = `${process.env.NEXT_PUBLIC_CREATE_BASE_URL ?? 'https://www.create.xyz'}/integrations/${c.req.param('path')}${Object.keys(queryParams).length > 0 ? `?${new URLSearchParams(queryParams).toString()}` : ''}`;
+
+    return proxy(url, {
+      method: c.req.method,
+      body: c.req.raw.body ?? null,
+      // @ts-ignore - required for streaming integrations
+      duplex: 'half',
+      redirect: 'manual',
+      headers: {
+        ...c.req.header(),
+        'X-Forwarded-For': process.env.NEXT_PUBLIC_CREATE_HOST,
+        'x-createxyz-host': process.env.NEXT_PUBLIC_CREATE_HOST,
+        Host: process.env.NEXT_PUBLIC_CREATE_HOST,
+        'x-createxyz-project-group-id': process.env.NEXT_PUBLIC_PROJECT_GROUP_ID,
+      },
+    });
+  });
+
+  app.use('/api/auth/*', async (c, next) => {
+    if (isAuthAction(c.req.path)) {
+      return authHandler()(c, next);
+    }
+    return next();
+  });
+  app.route(API_BASENAME, api);
+
+  const mode = process.env.NODE_ENV === 'development' ? 'development' : 'production';
+
+  if (mode === 'development') {
+    // Preserve dev behavior using the helper that integrates with Vite dev server
+    return await createHonoServer({
+      app,
+      defaultLogger: false,
+    });
+  }
+
+  // Production: assemble app without auto-start, so external scripts can serve it
+  const clientBuildPath = `${'build'}/client`;
+  // Serve built client assets
+  app.use(`/${'assets'}/*`, serveStatic({ root: clientBuildPath }));
+  app.use('*', serveStatic({ root: './public' }));
+  // Optional logger in prod (can be toggled later)
+  app.use('*', logger());
+
+  // Wire React Router request handler
+  async function importBuild() {
+    const dynamicImport = new Function('p', 'return import(p)');
+    return await dynamicImport('./server-build.js');
+  }
+  const build = await importBuild();
+  const reactRouterApp = new Hono({ strict: false });
+  reactRouterApp.use((c, next) => {
+    return (async (c2) => {
+      const requestHandler = createRequestHandler(build, mode);
+      return requestHandler(c2.req.raw);
+    })(c);
+  });
+  const basename = '/';
+  app.route(`${basename}`, reactRouterApp);
+  app.route(`${basename}.data`, reactRouterApp);
+
+  // Return app; external starter will call serve({ fetch: app.fetch })
+  return app;
+})();
