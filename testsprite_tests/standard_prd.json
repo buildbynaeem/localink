@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "project": "LocalConnect",
+    "date": "2025-09-13",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "LocalConnect is a comprehensive community and professional services platform designed to connect users with nearby communities, professionals, and services through location-based features, real-time communication, and a robust authentication system.",
+  "core_goals": [
+    "Enable seamless multi-provider user authentication and profile management.",
+    "Provide a dynamic platform for community engagement via posts, issue reporting, and local events.",
+    "Facilitate professional service discovery, booking, and management with verified providers.",
+    "Support real-time messaging, notifications, and updates for enhanced user interaction.",
+    "Integrate location services for accurate geolocation, community discovery, and service filtering.",
+    "Ensure high-performance, low-latency API and database operations for scalability and reliability.",
+    "Deliver an intuitive and responsive user interface across web and mobile platforms."
+  ],
+  "key_features": [
+    "Multi-provider authentication system supporting OAuth and credentials with session management.",
+    "Comprehensive user profile creation and completion flow, including location and preferences setup.",
+    "Community-driven posting with markdown support, media uploads, location tagging, and audience targeting.",
+    "Professional services directory with category browsing, profile viewing, booking, and payment processing.",
+    "Real-time messaging and notification system using WebSocket connections for live updates.",
+    "Google Maps API integration for geocoding, reverse geocoding, and nearby user/service queries.",
+    "Robust RESTful API endpoints covering authentication, posts, professionals, communities, and notifications.",
+    "File-based routing with React Router v7 and structured component architecture.",
+    "Database schema designed for users, posts, professionals, bookings, communities, and notifications with relational integrity.",
+    "Multi-phase feature roadmap including AI-powered moderation, predictive recommendations, and enterprise partnerships."
+  ],
+  "user_flow_summary": [
+    "User Onboarding: Account creation via Auth.js with email/phone verification, profile setup including location and interests, and community discovery leading to the homepage dashboard.",
+    "Community Post Creation: Selecting post type, creating content with markdown and media, tagging locations, setting privacy, previewing, and publishing with real-time notifications and analytics.",
+    "Professional Services Booking: Browsing professionals by category and location, viewing profiles, requesting quotes, comparing offers, booking services with payment, scheduling, and reviewing.",
+    "Issue Resolution & Community Support: Reporting issues, categorization, community engagement via upvotes and evidence sharing, notification to authorities with escalation, tracking progress, and resolution feedback."
+  ],
+  "validation_criteria": [
+    "User authentication should support multiple providers and maintain session integrity with JWT strategy.",
+    "Profile management must allow full creation, editing, and accurate location setup using GPS or manual input.",
+    "Posts published should correctly tag locations, audiences, and media, and dispatch notifications in real time.",
+    "Professional booking flows must include quote requests, comparison, selection, payment processing, and service scheduling.",
+    "Real-time systems (messaging, notifications) must handle WebSocket connections efficiently for multiple event types.",
+    "API responses should meet <200ms latency targets at 95th percentile under typical loads.",
+    "Database transactions must maintain data integrity and support complex relational queries efficiently.",
+    "Location-based features should accurately reflect user and service proximity using Google Maps and PostGIS queries.",
+    "UI components and routing must provide a consistent, responsive experience on both web and mobile platforms.",
+    "Key performance indicators including DAU, engagement rates, customer satisfaction, and technical metrics must be monitored and meet defined thresholds."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "TypeScript",
+      "JavaScript",
+      "React",
+      "React Router v7",
+      "Hono.js",
+      "Vite",
+      "Tailwind CSS",
+      "SQLite",
+      "better-sqlite3",
+      "Auth.js",
+      "Clerk Auth",
+      "Lucide React",
+      "Google Maps API"
+    ],
+    "features": [
+      {
+        "name": "Authentication System",
+        "description": "Multi-provider authentication with Auth.js and Clerk, supporting credentials and OAuth",
+        "files": [
+          "__create/index.ts",
+          "__create/adapter.ts",
+          "__create/is-auth-action.ts",
+          "src/app/api/auth/token/route.js",
+          "src/components/auth/UserButton.jsx",
+          "src/components/auth/ProtectedRoute.jsx"
+        ]
+      },
+      {
+        "name": "User Profile Management",
+        "description": "Complete user profile system with creation, editing, and completion flow",
+        "files": [
+          "src/app/profile/page.tsx",
+          "src/app/profile/complete/page.tsx",
+          "src/app/api/profile/route.js",
+          "src/app/api/profile/stats/route.js",
+          "src/utils/profileDbUtils.js"
+        ]
+      },
+      {
+        "name": "Professional Services Platform",
+        "description": "Service provider registration, discovery, and booking system",
+        "files": [
+          "src/app/professional/page.jsx",
+          "src/app/professional/find-service/page.tsx",
+          "src/app/professional/become-provider/page.tsx",
+          "src/utils/dbUtils.js"
+        ]
+      },
+      {
+        "name": "Marketplace & Products",
+        "description": "Product listing, selling, and marketplace functionality",
+        "files": [
+          "src/app/marketplace/page.tsx",
+          "src/app/products/page.tsx",
+          "src/app/sell-product/page.tsx"
+        ]
+      },
+      {
+        "name": "Communication System",
+        "description": "Real-time messaging and notifications system",
+        "files": [
+          "src/app/messages/page.tsx",
+          "src/app/notifications/page.tsx"
+        ]
+      },
+      {
+        "name": "Services Directory",
+        "description": "Service categories and provider listings",
+        "files": [
+          "src/app/services/page.tsx",
+          "src/components/ServiceModal.jsx"
+        ]
+      },
+      {
+        "name": "Navigation & Layout",
+        "description": "Main application layout with sidebar navigation and header",
+        "files": [
+          "src/components/Sidebar.jsx",
+          "src/components/Header.jsx",
+          "src/components/ProfileGuard.jsx"
+        ]
+      },
+      {
+        "name": "Location Services",
+        "description": "Google Maps integration and geolocation functionality",
+        "files": [
+          "src/components/GoogleMap.jsx",
+          "src/hooks/useGeolocation.js"
+        ]
+      },
+      {
+        "name": "Database Layer",
+        "description": "SQLite database operations and utilities",
+        "files": [
+          "src/utils/database.js",
+          "src/utils/dbUtils.js",
+          "src/utils/profileDbUtils.js",
+          "migrations/001_create_user_profiles.sql",
+          "migrations/002_create_profile_stats.sql",
+          "migrations/003_seed_sample_data.sql"
+        ]
+      },
+      {
+        "name": "API Routes",
+        "description": "RESTful API endpoints for data operations",
+        "files": [
+          "__create/route-builder.ts",
+          "src/app/api/profile/route.js",
+          "src/app/api/profile/stats/route.js",
+          "src/app/api/auth/token/route.js",
+          "src/app/api/utils/create.js",
+          "src/app/api/utils/sql.js",
+          "src/app/api/utils/upload.js"
+        ]
+      },
+      {
+        "name": "UI Components",
+        "description": "Reusable UI components and integrations",
+        "files": [
+          "src/client-integrations/react-markdown.jsx",
+          "src/components/EmergencyBanner.jsx"
+        ]
+      },
+      {
+        "name": "Routing System",
+        "description": "File-based routing with React Router v7",
+        "files": [
+          "src/app/routes.ts",
+          "src/app/root.tsx",
+          "src/app/__create/not-found.tsx"
+        ]
+      }
+    ]
+  }
+}

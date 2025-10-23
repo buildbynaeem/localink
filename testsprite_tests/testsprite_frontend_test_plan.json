@@ -1,0 +1,511 @@
+[
+  {
+    "id": "TC001",
+    "title": "OAuth and Credentials Multi-Provider Authentication Success",
+    "description": "Verify that users can successfully authenticate using supported OAuth providers and native credentials, with proper session and JWT management.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to login page"
+      },
+      {
+        "type": "action",
+        "description": "Select OAuth provider (e.g., Google) and complete authentication flow"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is logged in, session JWT is valid and maintained, and redirected to the homepage dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Logout from the application"
+      },
+      {
+        "type": "action",
+        "description": "Navigate back to login page"
+      },
+      {
+        "type": "action",
+        "description": "Input valid email and password credentials and submit"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user authentication success, session persistence, and JWT validity"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Authentication Failure Handling for Invalid Credentials",
+    "description": "Verify proper error handling and user feedback when authentication fails due to incorrect credentials or revoked OAuth access.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to login page"
+      },
+      {
+        "type": "action",
+        "description": "Input invalid email and/or password"
+      },
+      {
+        "type": "action",
+        "description": "Click login button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify authentication fails with relevant error message and no session is created"
+      },
+      {
+        "type": "action",
+        "description": "Attempt OAuth login with revoked access token"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify OAuth authentication fails with appropriate error and user is not logged in"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "User Profile Creation and Completion Flow",
+    "description": "Ensure that users can create and complete their profiles with accurate information including location via GPS or manual entry.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login with valid credentials"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to profile creation and complete page"
+      },
+      {
+        "type": "action",
+        "description": "Enter mandatory fields including name, contact details, selected preferences, and interests"
+      },
+      {
+        "type": "action",
+        "description": "Use GPS to set location"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify location is accurately populated and displayed on profile form"
+      },
+      {
+        "type": "action",
+        "description": "Submit profile completion form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify profile is saved successfully and reflected in user dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Edit profile with manual location input"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updates are saved and location changes are correctly applied"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Community Post Creation with Markdown, Media, Location, and Audience Targeting",
+    "description": "Validate users can create posts supporting markdown content, attach media files, tag locations, set privacy options, preview, and publish posts triggering real-time notifications.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to new post creation page"
+      },
+      {
+        "type": "action",
+        "description": "Select post type (e.g., general post, issue report)"
+      },
+      {
+        "type": "action",
+        "description": "Input markdown-formatted content with valid syntax"
+      },
+      {
+        "type": "action",
+        "description": "Upload media files (images, videos) and verify upload completion"
+      },
+      {
+        "type": "action",
+        "description": "Tag post with a geographic location using Google Maps integration"
+      },
+      {
+        "type": "action",
+        "description": "Select post audience privacy (public, community only, private)"
+      },
+      {
+        "type": "action",
+        "description": "Preview the post content and media rendering"
+      },
+      {
+        "type": "action",
+        "description": "Publish the post"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify post is saved with all attributes correctly stored in database"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify real-time notifications are dispatched to targeted users or communities"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Professional Service Provider Discovery and Booking Flow",
+    "description": "Test browsing professionals by category and location, viewing profiles, requesting quotes, comparing offers, booking with payment, and scheduling services.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to professional services directory"
+      },
+      {
+        "type": "action",
+        "description": "Filter professionals by category and user location"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify displayed professionals match filter criteria and location proximity"
+      },
+      {
+        "type": "action",
+        "description": "Select a professional profile and view detailed information"
+      },
+      {
+        "type": "action",
+        "description": "Request a quote for a service"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify quote request is sent and responses can be viewed"
+      },
+      {
+        "type": "action",
+        "description": "Compare multiple quotes for the requested service"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify comparison includes price, service details, and provider ratings"
+      },
+      {
+        "type": "action",
+        "description": "Select a quote and proceed to booking"
+      },
+      {
+        "type": "action",
+        "description": "Complete payment processing with valid payment details"
+      },
+      {
+        "type": "action",
+        "description": "Schedule the service appointment"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booking is confirmed, persisted in database, and user receives booking confirmation"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Issue Reporting and Community Support Workflow",
+    "description": "Check the full flow for reporting community issues, categorization, evidence sharing, notification to authorities, escalation, progress tracking, and resolution feedback.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to issue reporting page"
+      },
+      {
+        "type": "action",
+        "description": "Fill in issue details including category, description, and upload supporting media"
+      },
+      {
+        "type": "action",
+        "description": "Tag issue location via map integration"
+      },
+      {
+        "type": "action",
+        "description": "Submit the issue report"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify report is created with correct categorization and attached evidence"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify real-time notification is sent to relevant community members and authorities"
+      },
+      {
+        "type": "action",
+        "description": "Community members upvote the issue and add additional evidence"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify vote counts and evidence are updated and displayed correctly"
+      },
+      {
+        "type": "action",
+        "description": "Simulate escalation to authorities"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify escalation status is updated and notifications confirm receipt"
+      },
+      {
+        "type": "action",
+        "description": "Track issue progress and resolution"
+      },
+      {
+        "type": "action",
+        "description": "Submit resolution feedback"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify resolution feedback is stored and user receives confirmation"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Real-Time Messaging and WebSocket Notification Handling",
+    "description": "Validate WebSocket connections for real-time messaging and notifications handle multiple event types efficiently and maintain low-latency updates.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Establish WebSocket connection for real-time messaging as an authenticated user"
+      },
+      {
+        "type": "action",
+        "description": "Send and receive chat messages in various chat channels"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify messages appear in real-time to all connected participants without delay"
+      },
+      {
+        "type": "action",
+        "description": "Trigger a notification event (e.g., new post, booking confirmation)"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify real-time notification is received and displayed promptly"
+      },
+      {
+        "type": "action",
+        "description": "Simulate connection loss and recovery"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify WebSocket reconnects automatically and resumes receiving events without data loss"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Google Maps API Integration for Location Tagging and Search",
+    "description": "Ensure accurate geocoding, reverse geocoding, and proximity queries work correctly using Google Maps API and PostGIS.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Use address input for location tagging in profile and post forms"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify address is geocoded to correct latitude and longitude"
+      },
+      {
+        "type": "action",
+        "description": "Search for nearby professionals and communities within a radius"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the search results correspond to accurate locations and distances"
+      },
+      {
+        "type": "action",
+        "description": "Use reverse geocoding on map click to retrieve address details"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the returned address matches expected geographic location"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "API Endpoint Performance and Latency under Load",
+    "description": "Test that RESTful API endpoints respond within <200ms for 95th percentile with typical load for key operations including authentication, posts, and bookings.",
+    "category": "performance",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate typical API load with concurrent authentication requests"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify response times do not exceed 200ms for 95% of requests"
+      },
+      {
+        "type": "action",
+        "description": "Simulate concurrent post creation and retrieval requests"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify database queries return responses within performance targets"
+      },
+      {
+        "type": "action",
+        "description": "Simulate booking API calls including payment processing"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify API latency remains under 200ms at 95th percentile"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Database Transaction Integrity and Complex Queries",
+    "description": "Verify that database operations maintain data integrity during complex relational transactions and support efficient querying.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Create multiple related entities such as users, posts, professionals, and bookings in a single transaction"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify data is fully committed or rolled back on failure to maintain consistency"
+      },
+      {
+        "type": "action",
+        "description": "Perform complex relational queries joining users, posts, and communities"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify query results are accurate and returned efficiently"
+      },
+      {
+        "type": "action",
+        "description": "Test database constraints by attempting to insert invalid or orphaned data"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify database rejects invalid data with appropriate errors"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "UI Component Responsiveness and Routing Consistency",
+    "description": "Test navigation and user interface responsiveness across web and mobile platforms using file-based routing and React Router v7.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate through main application routes including profile, posts, professionals, and messages on desktop"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify routes load correct components with no broken links or 404 pages"
+      },
+      {
+        "type": "action",
+        "description": "Perform same navigation and functional interactions on mobile viewport"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify UI elements are responsive and usability is preserved on mobile devices"
+      },
+      {
+        "type": "action",
+        "description": "Test sidebar navigation and header components interactions"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify navigation updates URL and app state consistently"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Error Handling for File Upload Failures in Posts and Profiles",
+    "description": "Verify that media upload failures in posts and profile pictures are handled gracefully with clear user feedback and retry options.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Attempt to upload unsupported file type in post creation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify upload is rejected and error message is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Simulate network failure during media upload"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is notified of failure and option to retry is presented"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Security Validation: Session Expiry and Token Revocation",
+    "description": "Verify proper session timeout, JWT expiration, and token revocation handling to prevent unauthorized access after logout or token invalidation.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and obtain JWT token"
+      },
+      {
+        "type": "action",
+        "description": "Simulate inactivity exceeding session timeout threshold"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify session is expired and any API requests require re-authentication"
+      },
+      {
+        "type": "action",
+        "description": "Logout to revoke session tokens"
+      },
+      {
+        "type": "action",
+        "description": "Attempt an API call with revoked token"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify API rejects requests with 401 Unauthorized error"
+      }
+    ]
+  }
+]

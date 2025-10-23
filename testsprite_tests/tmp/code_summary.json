@@ -1,0 +1,136 @@
+{
+  "tech_stack": [
+    "TypeScript",
+    "JavaScript", 
+    "React",
+    "React Router v7",
+    "Hono.js",
+    "Vite",
+    "Tailwind CSS",
+    "SQLite",
+    "better-sqlite3",
+    "Auth.js",
+    "Clerk Auth",
+    "Lucide React",
+    "Google Maps API"
+  ],
+  "features": [
+    {
+      "name": "Authentication System",
+      "description": "Multi-provider authentication with Auth.js and Clerk, supporting credentials and OAuth",
+      "files": [
+        "__create/index.ts",
+        "__create/adapter.ts", 
+        "__create/is-auth-action.ts",
+        "src/app/api/auth/token/route.js",
+        "src/components/auth/UserButton.jsx",
+        "src/components/auth/ProtectedRoute.jsx"
+      ]
+    },
+    {
+      "name": "User Profile Management",
+      "description": "Complete user profile system with creation, editing, and completion flow",
+      "files": [
+        "src/app/profile/page.tsx",
+        "src/app/profile/complete/page.tsx",
+        "src/app/api/profile/route.js",
+        "src/app/api/profile/stats/route.js",
+        "src/utils/profileDbUtils.js"
+      ]
+    },
+    {
+      "name": "Professional Services Platform",
+      "description": "Service provider registration, discovery, and booking system",
+      "files": [
+        "src/app/professional/page.jsx",
+        "src/app/professional/find-service/page.tsx",
+        "src/app/professional/become-provider/page.tsx",
+        "src/utils/dbUtils.js"
+      ]
+    },
+    {
+      "name": "Marketplace & Products",
+      "description": "Product listing, selling, and marketplace functionality",
+      "files": [
+        "src/app/marketplace/page.tsx",
+        "src/app/products/page.tsx",
+        "src/app/sell-product/page.tsx"
+      ]
+    },
+    {
+      "name": "Communication System",
+      "description": "Real-time messaging and notifications system",
+      "files": [
+        "src/app/messages/page.tsx",
+        "src/app/notifications/page.tsx"
+      ]
+    },
+    {
+      "name": "Services Directory",
+      "description": "Service categories and provider listings",
+      "files": [
+        "src/app/services/page.tsx",
+        "src/components/ServiceModal.jsx"
+      ]
+    },
+    {
+      "name": "Navigation & Layout",
+      "description": "Main application layout with sidebar navigation and header",
+      "files": [
+        "src/components/Sidebar.jsx",
+        "src/components/Header.jsx",
+        "src/components/ProfileGuard.jsx"
+      ]
+    },
+    {
+      "name": "Location Services",
+      "description": "Google Maps integration and geolocation functionality",
+      "files": [
+        "src/components/GoogleMap.jsx",
+        "src/hooks/useGeolocation.js"
+      ]
+    },
+    {
+      "name": "Database Layer",
+      "description": "SQLite database operations and utilities",
+      "files": [
+        "src/utils/database.js",
+        "src/utils/dbUtils.js", 
+        "src/utils/profileDbUtils.js",
+        "migrations/001_create_user_profiles.sql",
+        "migrations/002_create_profile_stats.sql",
+        "migrations/003_seed_sample_data.sql"
+      ]
+    },
+    {
+      "name": "API Routes",
+      "description": "RESTful API endpoints for data operations",
+      "files": [
+        "__create/route-builder.ts",
+        "src/app/api/profile/route.js",
+        "src/app/api/profile/stats/route.js",
+        "src/app/api/auth/token/route.js",
+        "src/app/api/utils/create.js",
+        "src/app/api/utils/sql.js",
+        "src/app/api/utils/upload.js"
+      ]
+    },
+    {
+      "name": "UI Components",
+      "description": "Reusable UI components and integrations",
+      "files": [
+        "src/client-integrations/react-markdown.jsx",
+        "src/components/EmergencyBanner.jsx"
+      ]
+    },
+    {
+      "name": "Routing System",
+      "description": "File-based routing with React Router v7",
+      "files": [
+        "src/app/routes.ts",
+        "src/app/root.tsx",
+        "src/app/__create/not-found.tsx"
+      ]
+    }
+  ]
+}

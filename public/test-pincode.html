@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pincode Filter Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .data-display {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pincode Filter Test Page</h1>
+    
+    <div>
+        <button onclick="clearLocalStorage()">Clear localStorage</button>
+        <button onclick="showCurrentData()">Show Current Data</button>
+        <button onclick="addTestPosts()">Add Test Posts with Different Pincodes</button>
+        <button onclick="goToMainApp()">Go to Main App</button>
+    </div>
+    
+    <div id="output" class="data-display"></div>
+    
+    <script>
+        function clearLocalStorage() {
+            localStorage.removeItem('localink_data');
+            document.getElementById('output').textContent = 'localStorage cleared! Refresh the main app to load new sample data.';
+        }
+        
+        function showCurrentData() {
+            const data = localStorage.getItem('localink_data');
+            if (data) {
+                const parsed = JSON.parse(data);
+                const posts = parsed.posts || [];
+                const output = `Current Posts (${posts.length}):\n\n` + 
+                    posts.map(post => `ID: ${post.id}\nContent: ${post.content.substring(0, 50)}...\nPincode: ${post.pincode}\nAddress: ${post.address}\n---`).join('\n');
+                document.getElementById('output').textContent = output;
+            } else {
+                document.getElementById('output').textContent = 'No data found in localStorage';
+            }
+        }
+        
+        function addTestPosts() {
+            const data = localStorage.getItem('localink_data');
+            if (data) {
+                const parsed = JSON.parse(data);
+                
+                // Add test posts with different pincodes
+                const testPosts = [
+                    {
+                        id: Date.now() + 1,
+                        user_id: 1,
+                        content: "Test post for Koramangala area - 560001",
+                        pincode: "560001",
+                        address: "Koramangala, Bangalore",
+                        image_urls: [],
+                        created_at: new Date().toISOString(),
+                        is_active: true
+                    },
+                    {
+                        id: Date.now() + 2,
+                        user_id: 1,
+                        content: "Test post for Indiranagar area - 560002",
+                        pincode: "560002",
+                        address: "Indiranagar, Bangalore",
+                        image_urls: [],
+                        created_at: new Date().toISOString(),
+                        is_active: true
+                    },
+                    {
+                        id: Date.now() + 3,
+                        user_id: 1,
+                        content: "Test post for Whitefield area - 560003",
+                        pincode: "560003",
+                        address: "Whitefield, Bangalore",
+                        image_urls: [],
+                        created_at: new Date().toISOString(),
+                        is_active: true
+                    }
+                ];
+                
+                parsed.posts = [...(parsed.posts || []), ...testPosts];
+                localStorage.setItem('localink_data', JSON.stringify(parsed));
+                document.getElementById('output').textContent = 'Test posts added! Go to main app and test pincode filtering.';
+            } else {
+                document.getElementById('output').textContent = 'No existing data found. Please go to main app first to initialize data.';
+            }
+        }
+        
+        function goToMainApp() {
+            window.location.href = '/';
+        }
+        
+        // Show current data on page load
+        showCurrentData();
+    </script>
+</body>
+</html>

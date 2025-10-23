@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:4000",
+  "executionArgs": {
+    "projectName": "localink",
+    "projectPath": "/Users/naeem/Desktop/mini-project/new/localink",
+    "testIds": [],
+    "additionalInstruction": "Re-run all tests after fixing the NextResponse import issues. The development server is now running on port 4000 and the profile API endpoints are responding correctly.",
+    "envs": {
+      "API_KEY": "sk-user-gj61cPeJ_HjvQgaIL51qyWSX7gDR4hYN7wL5wWChPwbEORPxMFUVi193ggDa4SLZSni6MdisJq3Db_9OnAizK5dKaPRQwgmCIp765DIBnfjv4Dj_-cSM80CM1rPN7x9Gh0g"
+    }
+  },
+  "proxy": "http://9472235f-6019-4495-9333-8d3a39572f4f:M9b2XfxBYT6HgVgbsVekL2jMLEo0jGPQ@tun.testsprite.com:8080"
+}

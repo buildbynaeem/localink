@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme color palette */
+    --color-primary: #00B386;
+    --color-background: #FFFFFF;
+    --color-background-card: #F7F9FB;
+    --color-text-primary: #1A1A1A;
+    --color-text-secondary: #6B6B6B;
+    --color-border: #E0E0E0;
+    --color-info: #FF9800;
+    --color-error: #E53935;
+    --color-success: #4CAF50;
+  }
+
+  body {
+    @apply bg-background text-text-primary;
+  }
+
+  input, textarea, select, button {
+    @apply outline-none focus:outline-none;
+  }
+
+  /* Mobile-first responsive touch targets */
+  button, a, [role="button"] {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Smooth scrolling for mobile */
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent zoom on input focus for iOS */
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  /* Mobile-friendly focus states */
+  input:focus, textarea:focus, select:focus, button:focus {
+    @apply ring-2 ring-primary/20 ring-offset-2;
+  }
+
+  /* Touch-friendly hover states (only on devices that support hover) */
+  @media (hover: hover) {
+    button:hover, a:hover, [role="button"]:hover {
+      @apply transition-colors duration-200;
+    }
+  }
+
+  /* Prevent text selection on buttons and interactive elements */
+  button, [role="button"] {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Optimize for mobile performance */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
