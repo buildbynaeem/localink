@@ -1,0 +1,12 @@
+# Ignore local dev and VCS files
+.git
+node_modules
+npm-debug.log
+.DS_Store
+
+# Test and reports
+vitest.config.ts
+testsprite_tests/
+
+# Build outputs (rebuilt inside image)
+build/

@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    container_name: localink-app
+    ports:
+      - "4001:4001"
+    env_file:
+      - .env.production
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4001
+      NODE_ENV: production
+    restart: unless-stopped
