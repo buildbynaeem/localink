@@ -38,6 +38,7 @@ Set the following on EB (Console > Elastic Beanstalk > Configuration > Software)
 - `AUTH_SECRET`
 - `DATABASE_URL` (for Neon/RDS) or `SQLITE_DB_PATH` (for local file)
 - Optional: `VITE_*` keys, Stripe, Clerk, Google Maps
+- `VITE_CLERK_PUBLISHABLE_KEY` — required for Clerk auth. If omitted, the app will render without Clerk and authentication features will be disabled to avoid SSR 500.
 
 ## Build and Deploy
 - EB installs dependencies and runs start using the `Procfile`.

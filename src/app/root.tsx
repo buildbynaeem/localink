@@ -348,7 +348,7 @@ export function Layout({ children }: { children: ReactNode }) {
   // Clerk publishable key validation
   const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
   if (!PUBLISHABLE_KEY) {
-    throw new Error("Missing Clerk Publishable Key");
+    console.warn("Clerk publishable key missing; auth disabled. Set VITE_CLERK_PUBLISHABLE_KEY.");
   }
   
   useEffect(() => {
@@ -387,14 +387,18 @@ export function Layout({ children }: { children: ReactNode }) {
         <LoadFonts />
       </head>
       <body>
-        <ClerkProvider 
-          publishableKey={PUBLISHABLE_KEY}
-          afterSignOutUrl="/"
-        >
-          <ProfileGuard>
-            <ClientOnly loader={() => children} />
-          </ProfileGuard>
-        </ClerkProvider>
+        {PUBLISHABLE_KEY ? (
+          <ClerkProvider 
+            publishableKey={PUBLISHABLE_KEY}
+            afterSignOutUrl="/"
+          >
+            <ProfileGuard>
+              <ClientOnly loader={() => children} />
+            </ProfileGuard>
+          </ClerkProvider>
+        ) : (
+          <ClientOnly loader={() => children} />
+        )}
         <HotReloadIndicator />
         <Toaster position="bottom-right" />
         <ScrollRestoration />
